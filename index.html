@@ -1,0 +1,1132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP MODEL SCHOOL SEETHARAMAPURAM</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #2c3e50, #4a6491);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #3498db;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-bottom: 1px solid #dee2e6;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .selector-group {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #2980b9;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.3);
+        }
+        
+        .info-panel {
+            flex: 2;
+            min-width: 300px;
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .info-panel h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-panel h3 i {
+            color: #3498db;
+        }
+        
+        .results-container {
+            padding: 20px;
+            min-height: 400px;
+        }
+        
+        .results-header {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .results-header h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+        }
+        
+        .teacher-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .teacher-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .teacher-name {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .teacher-subject {
+            font-size: 1.1rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .teacher-details {
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-style: italic;
+            grid-column: 1 / -1;
+        }
+        
+        .no-results h3 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+            
+            .selector-group, .info-panel {
+                width: 100%;
+            }
+            
+            .teacher-list {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .highlight {
+            background-color: #fff9c4 !important;
+            border: 2px solid #ffd54f;
+        }
+        
+        .period-time {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AP MODEL SCHOOL SEETHARAMAPURAM</h1>
+            <p class="subtitle">SCHOOL TIME TABLE</p>
+        </header>
+        
+        <div class="controls">
+            <div class="selector-group">
+                <label for="classSelect">Select Class:</label>
+                <select id="classSelect">
+                    <option value="">-- Choose a Class --</option>
+                    <option value="6">6th Class</option>
+                    <option value="7">7th Class</option>
+                    <option value="8">8th Class</option>
+                    <option value="9">9th Class</option>
+                    <option value="10">10th Class</option>
+                    <option value="jr-mpc">Jr.MPC</option>
+                    <option value="jr-bipc">Jr.Bi.PC</option>
+                    <option value="jr-cec">Jr.CEC</option>
+                    <option value="sr-mpc">Sr.MPC</option>
+                    <option value="sr-bipc">Sr.Bi.PC</option>
+                    <option value="sr-cec">Sr.CEC</option>
+                </select>
+            </div>
+            
+            <div class="selector-group">
+                <label for="periodSelect">Select Period:</label>
+                <select id="periodSelect">
+                    <option value="">-- Choose a Period --</option>
+                    <option value="1">1st Period (09:15 AM to 10:00 AM)</option>
+                    <option value="2">2nd Period (10:00 AM to 10:40 AM)</option>
+                    <option value="3">3rd Period (10:55 AM to 11:35 AM)</option>
+                    <option value="4">4th Period (11:35 AM to 12:15 PM)</option>
+                    <option value="5">5th Period (01:05 PM to 01:50 PM)</option>
+                    <option value="6">6th Period (01:50 PM to 02:30 PM)</option>
+                    <option value="7">7th Period (02:40 PM to 03:20 PM)</option>
+                    <option value="8">8th Period (03:20 PM to 04:00 PM)</option>
+                </select>
+            </div>
+            
+            <div class="info-panel">
+                <h3>📋 How to Use</h3>
+                <p>Select a class and period from the dropdowns to see which teachers are teaching that class during the selected period.</p>
+            </div>
+        </div>
+        
+        <div class="results-container">
+            <div id="resultsContent">
+                <div class="no-results">
+                    <h3>Please select a class and period</h3>
+                    <p>The teacher information will appear here once you make your selections.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>School Timetable Management System &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const classSelect = document.getElementById('classSelect');
+            const periodSelect = document.getElementById('periodSelect');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            // Complete timetable data structure for all classes
+            const timetableData = {
+                "6": {
+                    className: "6th Class",
+                    classTeacher: "BAJI SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "MATH", teacher: "BAJI SIR", notes: "TUE-PAL LAB" },
+                            "Tuesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "BAJI SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "MON-PAL LAB" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Tuesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Wednesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Thursday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Friday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Saturday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Tuesday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Friday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Saturday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "TEL", teacher: "SURESH SIR", notes: "WEDNESDAY-PAL LAB" },
+                            "Tuesday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "SURESH SIR", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "Slip Test", teacher: "VARIOUS", notes: "TELUGU" },
+                            "Tuesday": { subject: "Slip Test", teacher: "VARIOUS", notes: "ENGLISH" },
+                            "Wednesday": { subject: "Slip Test", teacher: "VARIOUS", notes: "HINDI" },
+                            "Thursday": { subject: "Cultural Activities", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "Slip Test", teacher: "VARIOUS", notes: "SCIENCE" },
+                            "Saturday": { subject: "Slip Test", teacher: "VARIOUS", notes: "MATHS" }
+                        },
+                        "7": {
+                            "Monday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Tuesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Wednesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Thursday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Saturday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "PAL LAB - TELUGU" },
+                            "Tuesday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "PAL LAB - MATHS" },
+                            "Wednesday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "PAL LAB - MATHS" },
+                            "Thursday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "" },
+                            "Friday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "" },
+                            "Saturday": { subject: "Lib/Yoga/PET", teacher: "PARANDHAMAIAH SIR", notes: "" }
+                        }
+                    }
+                },
+                "7": {
+                    className: "7th Class",
+                    classTeacher: "BHAVANA MADAM",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Tuesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Wednesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Thursday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Friday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Saturday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Tuesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Wednesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Thursday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Saturday": { subject: "Cultural Activities", teacher: "MADAVI MADAM", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "MON-PAL LAB" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "SURESH SIR", notes: "WEDNESDAY-PAL LAB" },
+                            "Thursday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "SURESH SIR", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "BAJI SIR", notes: "TUESDAY-PAL LAB" },
+                            "Wednesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "BAJI SIR", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" },
+                            "Tuesday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" },
+                            "Friday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" },
+                            "Saturday": { subject: "SOC", teacher: "BRAMHAMANANDAM SIR", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "PAL LAB", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "SURESH SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "BAJI SIR", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Tuesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Wednesday": { subject: "Lib/Yoga/PET", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "Lib/Yoga/PET", teacher: "BAJI SIR", notes: "" },
+                            "Friday": { subject: "Lib/Yoga/PET", teacher: "BAJI SIR", notes: "" },
+                            "Saturday": { subject: "Lib/Yoga/PET", teacher: "BAJI SIR", notes: "" }
+                        }
+                    }
+                },
+                "8": {
+                    className: "8th Class",
+                    classTeacher: "BRAHMANANDAM SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Tuesday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Friday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" },
+                            "Saturday": { subject: "SOC", teacher: "BRAMHANANDAM SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "THURSDAY PAL LAB" },
+                            "Friday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "BAJI SIR", notes: "TUESDAY-PAL LAB" },
+                            "Wednesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "BAJI SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Tuesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Wednesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Thursday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "LIBRARY", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Tuesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Wednesday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Thursday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Friday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" },
+                            "Saturday": { subject: "SCI", teacher: "BHAVANA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "FRIDAY-PAL LAB" },
+                            "Saturday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "TEL", teacher: "PARANDHAMAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "Cultural Activities", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "Cultural Activities", teacher: "MADAVI MADAM", notes: "" },
+                            "Saturday": { subject: "Cultural Activities", teacher: "MADAVI MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "BAJI SIR", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" }
+                        }
+                    }
+                },
+                "9": {
+                    className: "9th Class",
+                    classTeacher: "CHANDRAIAH SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "WED-PAL LAB" },
+                            "Thursday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "CHANDRAIAH SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" },
+                            "Tuesday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" },
+                            "Wednesday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" },
+                            "Thursday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" },
+                            "Friday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" },
+                            "Saturday": { subject: "NS", teacher: "BHAVANA MADAM", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" },
+                            "Tuesday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" },
+                            "Friday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" },
+                            "Saturday": { subject: "SOC", teacher: "SANDANI SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Tuesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "SATURDAY-PAL LAB" }
+                        },
+                        "6": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "THURSDAY-PAL LAB" },
+                            "Friday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "PARANDAMAIAH SIR", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Tuesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Wednesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Thursday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "LIBRARY", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "PET", teacher: "VARIOUS", notes: "" }
+                        }
+                    }
+                },
+                "10": {
+                    className: "10th Class",
+                    classTeacher: "SANDHYA MADAM",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "NS", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "NS", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "NS", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "NS", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Tuesday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Friday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Saturday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Tuesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Wednesday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Thursday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Friday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" },
+                            "Saturday": { subject: "HIN", teacher: "MADAVI MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "PHY", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Tuesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Wednesday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Thursday": { subject: "SOC", teacher: "FAREEDH SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "MATH/PET", teacher: "YERRAIAH SIR", notes: "" }
+                        }
+                    }
+                },
+                "jr-mpc": {
+                    className: "Jr.MPC",
+                    classTeacher: "PARVATHI MADAM",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "GAMES", teacher: "VARIOUS", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Wednesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Thursday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Friday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "MATHS-1A", teacher: "PARVATHI MADAM", notes: "" },
+                            "Tuesday": { subject: "MATHS-1B", teacher: "PARVATHI MADAM", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "MATHS-1A", teacher: "PARVATHI MADAM", notes: "" },
+                            "Tuesday": { subject: "MATHS-1B", teacher: "PARVATHI MADAM", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        }
+                    }
+                },
+                "jr-bipc": {
+                    className: "Jr.Bi.PC",
+                    classTeacher: "SRI LAKSHMI MADAM",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "GAMES", teacher: "VARIOUS", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Wednesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Thursday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Friday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Saturday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "BOTANY", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "ZOOLOGY", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "BOTANY", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "ZOOLOGY", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        }
+                    }
+                },
+                "jr-cec": {
+                    className: "Jr.CEC",
+                    classTeacher: "DORASANAIAH SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Friday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Saturday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Tuesday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Wednesday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Thursday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Friday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Saturday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Friday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Saturday": { subject: "GAMES", teacher: "VARIOUS", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Tuesday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Wednesday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Thursday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Friday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Saturday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "CIVICS", teacher: "FAREEDH SIR", notes: "" },
+                            "Tuesday": { subject: "COMMERCE", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "ECONOMICS", teacher: "SANDANI SIR", notes: "" },
+                            "Saturday": { subject: "ENGLISH", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "CIVICS", teacher: "FAREEDH SIR", notes: "" },
+                            "Tuesday": { subject: "COMMERCE", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Thursday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Friday": { subject: "ECONOMICS", teacher: "SANDANI SIR", notes: "" },
+                            "Saturday": { subject: "ENGLISH", teacher: "SANDHYA MADAM", notes: "" }
+                        }
+                    }
+                },
+                "sr-mpc": {
+                    className: "Sr.MPC",
+                    classTeacher: "YERRAIAH SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "YERRAIAH SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Wednesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Thursday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Friday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Tuesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Wednesday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Thursday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Friday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" },
+                            "Saturday": { subject: "MATH", teacher: "PARVATHI MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "MATHS-1A", teacher: "YERRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "MATHS-1B", teacher: "YERRAIAH SIR", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "MATHS-1A", teacher: "YERRAIAH SIR", notes: "" },
+                            "Thursday": { subject: "MATHS-1B", teacher: "YERRAIAH SIR", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        }
+                    }
+                },
+                "sr-bipc": {
+                    className: "Sr.Bi.PC",
+                    classTeacher: "SANTHI MADAM",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" },
+                            "Saturday": { subject: "BOT", teacher: "SANTHI MADAM", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Wednesday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Thursday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Friday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" },
+                            "Saturday": { subject: "PS", teacher: "SRI HARI SIR", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Tuesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Thursday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Friday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Saturday": { subject: "CHEM", teacher: "SRILAKSHMI MADAM", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" },
+                            "Tuesday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" },
+                            "Wednesday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" },
+                            "Saturday": { subject: "ZOO", teacher: "SANTHI MADAM", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "ZOOLOGY", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "BOTANY", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "PHYSICS", teacher: "SRI HARI SIR", notes: "" },
+                            "Tuesday": { subject: "CHEMISTRY", teacher: "SRILAKSHMI MADAM", notes: "" },
+                            "Wednesday": { subject: "ZOOLOGY", teacher: "SANTHI MADAM", notes: "" },
+                            "Thursday": { subject: "BOTANY", teacher: "SANTHI MADAM", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        }
+                    }
+                },
+                "sr-cec": {
+                    className: "Sr.CEC",
+                    classTeacher: "SANDHANI SIR",
+                    periods: {
+                        "1": {
+                            "Monday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Tuesday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Wednesday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Thursday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Friday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" },
+                            "Saturday": { subject: "ECO", teacher: "SANDANI SIR", notes: "" }
+                        },
+                        "2": {
+                            "Monday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Tuesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Wednesday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Thursday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" },
+                            "Saturday": { subject: "ENG", teacher: "SANDHYA MADAM", notes: "" }
+                        },
+                        "3": {
+                            "Monday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Tuesday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Wednesday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Thursday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Friday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" },
+                            "Saturday": { subject: "CIV", teacher: "FAREEDH SIR", notes: "" }
+                        },
+                        "4": {
+                            "Monday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Tuesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Wednesday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Thursday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Friday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" },
+                            "Saturday": { subject: "TEL", teacher: "LAVANYA MADAM", notes: "" }
+                        },
+                        "5": {
+                            "Monday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Friday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Saturday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" }
+                        },
+                        "6": {
+                            "Monday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Tuesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Wednesday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Friday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Saturday": { subject: "COMM", teacher: "DORASANAIAH SIR", notes: "" }
+                        },
+                        "7": {
+                            "Monday": { subject: "ECONOMICS", teacher: "SANDANI SIR", notes: "" },
+                            "Tuesday": { subject: "CIVICS", teacher: "FAREEDH SIR", notes: "" },
+                            "Wednesday": { subject: "COMMERCE", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENGLISH", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        },
+                        "8": {
+                            "Monday": { subject: "ECONOMICS", teacher: "SANDANI SIR", notes: "" },
+                            "Tuesday": { subject: "CIVICS", teacher: "FAREEDH SIR", notes: "" },
+                            "Wednesday": { subject: "COMMERCE", teacher: "DORASANAIAH SIR", notes: "" },
+                            "Thursday": { subject: "ENGLISH", teacher: "SANDHYA MADAM", notes: "" },
+                            "Friday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" },
+                            "Saturday": { subject: "VOCATIONAL", teacher: "VARIOUS", notes: "" }
+                        }
+                    }
+                }
+            };
+            
+            // Function to generate results HTML
+            function generateResults(classId, periodId) {
+                if (!classId || !periodId || !timetableData[classId] || !timetableData[classId].periods[periodId]) {
+                    return '<div class="no-results"><h3>Please select a class and period</h3><p>The teacher information will appear here once you make your selections.</p></div>';
+                }
+                
+                const classInfo = timetableData[classId];
+                const periodData = classInfo.periods[periodId];
+                const periodTimes = {
+                    "1": "09:15 AM to 10:10 AM",
+                    "2": "10:00 AM to 10:40 AM",
+                    "3": "10:55 AM to 11:35 AM",
+                    "4": "11:35 AM to 12:15 PM",
+                    "5": "01:05 PM to 01:50 PM",
+                    "6": "01:50 PM to 02:30 PM",
+                    "7": "02:40 PM to 03:20 PM",
+                    "8": "03:20 PM to 04:00 PM"
+                };
+                
+                let html = `<div class="results-header">
+                    <h2>${classInfo.className} - ${periodId}${getOrdinalSuffix(periodId)} Period</h2>
+                    <p class="period-time">Time: ${periodTimes[periodId]}</p>
+                    <p class="teacher-details"><strong>Class Teacher:</strong> ${classInfo.classTeacher}</p>
+                </div>`;
+                
+                html += `<div class="teacher-list">`;
+                
+                const days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                let teachersFound = false;
+                
+                days.forEach(day => {
+                    if (periodData[day]) {
+                        teachersFound = true;
+                        const teacherInfo = periodData[day];
+                        html += `
+                        <div class="teacher-card">
+                            <div class="teacher-name">${teacherInfo.teacher}</div>
+                            <div class="teacher-subject">${teacherInfo.subject}</div>
+                            <div class="teacher-details"><strong>Day:</strong> ${day}</div>
+                            ${teacherInfo.notes ? `<div class="teacher-details"><strong>Notes:</strong> ${teacherInfo.notes}</div>` : ''}
+                        </div>`;
+                    }
+                });
+                
+                if (!teachersFound) {
+                    html += `<div class="no-results">
+                        <h3>No teachers found</h3>
+                        <p>There are no teachers scheduled for this class during the selected period.</p>
+                    </div>`;
+                }
+                
+                html += `</div>`;
+                return html;
+            }
+            
+            // Helper function to get ordinal suffix
+            function getOrdinalSuffix(i) {
+                const j = i % 10, k = i % 100;
+                if (j === 1 && k !== 11) return "st";
+                if (j === 2 && k !== 12) return "nd";
+                if (j === 3 && k !== 13) return "rd";
+                return "th";
+            }
+            
+            // Event listeners for selections
+            classSelect.addEventListener('change', updateResults);
+            periodSelect.addEventListener('change', updateResults);
+            
+            function updateResults() {
+                const selectedClass = classSelect.value;
+                const selectedPeriod = periodSelect.value;
+                resultsContent.innerHTML = generateResults(selectedClass, selectedPeriod);
+            }
+        });
+    </script>
+</body>
+</html>
